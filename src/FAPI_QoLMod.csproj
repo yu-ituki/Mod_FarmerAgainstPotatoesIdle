@@ -6,7 +6,9 @@
     <TargetFramework>net472</TargetFramework>
     <AssemblyName>FAPI_QoLMod</AssemblyName>
     <Description>Farmer Against Potatoes Idle QOL Mod</Description>
-    <Version>1.3.0</Version>
+    <Version>1.3.1</Version>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
     <LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 

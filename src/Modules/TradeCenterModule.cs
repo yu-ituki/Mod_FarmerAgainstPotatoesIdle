@@ -62,8 +62,18 @@ namespace FAPI_QoLMod.Modules
                 return true;
             }
 
-            // コストも鉱石の場合: よりよい鉱石(上位グレード)のみOK
-            return toOre > fromOre;
+            // コストも鉱石の場合:
+            // ・上位グレードの鉱石になるもの (toOre > fromOre)
+            // ・同じグレードの鉱石で、獲得数がコストより増えるもの (toOre == fromOre && BoughtValue > CostValue)
+            if (toOre > fromOre)
+            {
+                return true;
+            }
+            if (toOre == fromOre && deal.BoughtValue > deal.CostValue)
+            {
+                return true;
+            }
+            return false;
         }
 
         /// <summary>

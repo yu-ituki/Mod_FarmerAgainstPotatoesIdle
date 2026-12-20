@@ -14,7 +14,7 @@ namespace FAPI_QoLMod
     {
         public const string PluginGuid = "com.yu-ituki.fapi.qolmod";
         public const string PluginName = "FAPI QoL Mod";
-        public const string PluginVersion = "1.3.0";
+        public const string PluginVersion = "1.3.1";
 
         private static readonly FieldInfo GameManagerInstanceField =
             typeof(GameManager).GetField("_i", BindingFlags.Static | BindingFlags.NonPublic);
