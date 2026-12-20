@@ -76,11 +76,36 @@ namespace FAPI_QoLMod.Modules
                 {
                     e2m.UnselectItem();
                 }
-                e2m.UpdateInventorySize(pd.MaxInventory);
+                SyncInventorySlotViews(e2m, pd);
                 e2m.CurrentInvSlotUsed();
             }
 
             return recycledCount;
+        }
+
+        private static void SyncInventorySlotViews(Inventory2Main e2m, PlayerData pd)
+        {
+            if (e2m.InventoryHolderGO == null) return;
+
+            for (int page = 0; page < e2m.InventoryHolderGO.Length; page++)
+            {
+                var holder = e2m.InventoryHolderGO[page];
+                if (holder == null) continue;
+
+                var tr = holder.transform;
+                for (int c = 0; c < tr.childCount; c++)
+                {
+                    var ctrl = tr.GetChild(c).GetComponent<InventoryItemController>();
+                    if (ctrl == null) continue;
+
+                    int pos = ctrl.SlotPosition;
+                    if (pos >= 0 && pos < pd.InventoryItems.Count)
+                    {
+                        ctrl.ItemData = pd.InventoryItems[pos];
+                    }
+                    ctrl.SetupDisplay();
+                }
+            }
         }
 
         private static bool ShouldKeepItem(ItemData candidate, ItemData[] equippedItems)
